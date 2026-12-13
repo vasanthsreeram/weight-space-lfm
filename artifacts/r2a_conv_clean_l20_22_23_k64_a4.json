@@ -1,0 +1,107 @@
+{
+  "mode": "conv_out",
+  "layers": [
+    20,
+    22,
+    23
+  ],
+  "moe_layers": null,
+  "alpha": 4.0,
+  "moe_alpha": null,
+  "topk": 64,
+  "moe_topk": null,
+  "n_experts": 0,
+  "clean_syntax": true,
+  "random_control_seed": null,
+  "total_model_params": 8467856832,
+  "total_changed_weights": 393216,
+  "pct_weights_changed": 0.004644,
+  "embed_or_norm_touched": false,
+  "tensors": [
+    {
+      "name": "model.layers.20.conv.out_proj.weight",
+      "shape": [
+        2048,
+        2048
+      ],
+      "changed_weights": 131072,
+      "rel_frobenius_delta": 0.073047,
+      "topk_cols": 64,
+      "col_indices_sample": [
+        54,
+        94,
+        108,
+        137,
+        171,
+        191,
+        342,
+        357,
+        365,
+        409,
+        416,
+        440,
+        453,
+        463,
+        484,
+        586
+      ]
+    },
+    {
+      "name": "model.layers.22.conv.out_proj.weight",
+      "shape": [
+        2048,
+        2048
+      ],
+      "changed_weights": 131072,
+      "rel_frobenius_delta": 0.046392,
+      "topk_cols": 64,
+      "col_indices_sample": [
+        8,
+        68,
+        96,
+        134,
+        158,
+        170,
+        246,
+        275,
+        315,
+        332,
+        383,
+        398,
+        457,
+        524,
+        541,
+        557
+      ]
+    },
+    {
+      "name": "model.layers.23.conv.out_proj.weight",
+      "shape": [
+        2048,
+        2048
+      ],
+      "changed_weights": 131072,
+      "rel_frobenius_delta": 0.109114,
+      "topk_cols": 64,
+      "col_indices_sample": [
+        52,
+        61,
+        87,
+        95,
+        116,
+        162,
+        288,
+        335,
+        363,
+        417,
+        420,
+        429,
+        438,
+        441,
+        481,
+        490
+      ]
+    }
+  ],
+  "patch_sha256": "79163e85e0cf6b275ab75e89e147eea13e72f671be69c235803b8c76d426df7c"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "r6_ctrl_rand_r5d",
+  "mode": "clean_ablate_a2.5_plus_redirect2_ans_b2.5",
+  "random_control_seed": 42,
+  "total_model_params": 8467856832,
+  "exact_changed_weights": 775379,
+  "pct_weights_changed": 0.009157,
+  "embed_or_norm_touched": false,
+  "tensors": [
+    {
+      "name": "model.layers.19.conv.out_proj.weight",
+      "shape": [
+        2048,
+        2048
+      ],
+      "changed_cols": 64,
+      "exact_changed_weights": 130472,
+      "rel_frobenius_delta": 0.0723
+    },
+    {
+      "name": "model.layers.20.conv.out_proj.weight",
+      "shape": [
+        2048,
+        2048
+      ],
+      "changed_cols": 127,
+      "exact_changed_weights": 257870,
+      "rel_frobenius_delta": 0.07672
+    },
+    {
+      "name": "model.layers.22.conv.out_proj.weight",
+      "shape": [
+        2048,
+        2048
+      ],
+      "changed_cols": 127,
+      "exact_changed_weights": 257730,
+      "rel_frobenius_delta": 0.072636
+    },
+    {
+      "name": "model.layers.23.conv.out_proj.weight",
+      "shape": [
+        2048,
+        2048
+      ],
+      "changed_cols": 64,
+      "exact_changed_weights": 129307,
+      "rel_frobenius_delta": 0.025973
+    }
+  ],
+  "patch_sha256": "1c5d5e69bcd1c4507d1fc0ceefc0178df612c98d68b1c6c42084100343a1fa76"
+}
