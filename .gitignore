@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+keyholder.app.json
+hf_publish_config.json
+hf_publish.py
