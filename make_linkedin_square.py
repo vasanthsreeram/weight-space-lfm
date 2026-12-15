@@ -98,8 +98,8 @@ def main():
     f_sans_sm = load_font("Inter.ttf", 15, 500)
     f_sans_md = load_font("Inter.ttf", 17, 600)
     f_sans_sb = load_font("Inter.ttf", 18, 700)
-    f_serif_h1 = load_font("Newsreader.ttf", 46, 700)
-    f_serif_it = load_font("Newsreader-Italic.ttf", 46, 700)
+    f_serif_h1 = load_font("Newsreader.ttf", 41, 700)
+    f_serif_it = load_font("Newsreader-Italic.ttf", 41, 700)
 
     pad = 44 * S
     inner_full = W - 2 * pad
@@ -118,23 +118,23 @@ def main():
     draw.line([(pad, 76 * S), (W - pad, 76 * S)], fill=RULE, width=1 * S)
 
     # === HEADLINE ===
-    y0 = 94 * S
-    p0_pre = "AI "
+    y0 = 96 * S
+    p0_pre = "Neon performs "
     p0_hi = "brain surgery"
     p0_post = " on an open 8.5B model."
     w0_pre = draw.textbbox((0, 0), p0_pre, font=f_serif_h1)[2]
     w0_hi = draw.textbbox((0, 0), p0_hi, font=f_serif_it)[2]
     draw.text((pad, y0), p0_pre, font=f_serif_h1, fill=INK)
     draw.rounded_rectangle(
-        (pad + w0_pre - 4 * S, y0 + 28 * S, pad + w0_pre + w0_hi + 8 * S, y0 + 50 * S),
+        (pad + w0_pre - 4 * S, y0 + 24 * S, pad + w0_pre + w0_hi + 8 * S, y0 + 44 * S),
         radius=6 * S,
         fill=LIME,
     )
     draw.text((pad + w0_pre, y0), p0_hi, font=f_serif_it, fill=INK)
     draw.text((pad + w0_pre + w0_hi + 4 * S, y0), p0_post, font=f_serif_h1, fill=INK)
 
-    sub = "Shifted 0.0046% of weights (389,924 / 8.47B) across 3 matrices. Zero training. 3.2×–5.8× vs LFM3-1.7B."
-    draw.text((pad, y0 + 58 * S), sub, font=f_sans_md, fill=INK2)
+    sub = "Shifted 0.0046% of Liquid AI LFM2.5's weights (389,924 / 8.47B) across 3 matrices. Zero training. Zero backprop."
+    draw.text((pad, y0 + 56 * S), sub, font=f_sans_md, fill=INK2)
 
     # === CARTOON ILLUSTRATION CARD ===
     hero_top = 192 * S
@@ -227,7 +227,7 @@ def main():
     gains = [
         ("IFEval (Fast 0.0085%)", 56.7, 76.7, "+20.0pp", "-61% timeouts · 97.5% closed · 1.9× faster"),
         ("GSM8K (0.0046% r2a)", 86.7, 93.3, "+6.7pp", "Errors cut in half (28/30 solved)"),
-        ("IFEval (0.0046% r2a)", 56.7, 70.0, "+13.3pp", "Tool-Use +3.3pp · dev MATH-500 37.5%→58.3%"),
+        ("IFEval (0.0046% r2a)", 56.7, 70.0, "+13.3pp", "Tool-Use +3.3pp · MATH-500 held 46.7% (50% w/ WiSE-FT)"),
     ]
     ty = sy + 104 * S
     for label, v0, v1, delta, note in gains:
@@ -257,49 +257,52 @@ def main():
     rounded_rect(draw, (lcx, rc_y, lcx + lcw, rc_y + 46 * S), 11, fill=SOFT, outline=RULE, width=1)
     draw.text((lcx + 14 * S, rc_y + 14 * S), "Random control (same 3 layers): 60.8% (-0.8pp)", font=f_mono_sm, fill=INK)
 
-    # --- RIGHT CARD: 3.2x-5.8x VS LFM3-1.7B AT LESS ACTIVE COMPUTE ---
+    # --- RIGHT CARD: 7 ZERO-GRADIENT TRICKS TESTED (14 ROUNDS) ---
     rx = lx + col_w + gap
     rounded_rect(draw, (rx, cards_top, rx + col_w, cards_top + cards_h), 22, fill=WHITE, outline=RULE, width=2)
     rcx = rx + 26 * S
     rcw = col_w - 52 * S
 
-    draw.text((rcx, cards_top + 22 * S), "SAME ACTIVE COMPUTE · 1.5B vs 1.7B", font=f_mono_xs, fill=SLATE)
-    draw.text((rcx, sy), "3.2×–5.8×", font=f_mono_xl, fill=INK)
-    w_m = draw.textbbox((0, 0), "3.2×–5.8×", font=f_mono_xl)[2]
+    draw.text((rcx, cards_top + 22 * S), "7 ZERO-GRADIENT TRICKS · DEV BENCH (n = 84)", font=f_mono_xs, fill=SLATE)
+    draw.text((rcx, sy), "0.0046%", font=f_mono_xl, fill=INK)
+    w_m = draw.textbbox((0, 0), "0.0046%", font=f_mono_xl)[2]
     px = rcx + w_m + 14 * S
-    rounded_rect(draw, (px, sy + 10 * S, px + 150 * S, sy + 44 * S), 9, fill=INK)
-    draw.text((px + 14 * S, sy + 17 * S), "vs LFM3-1.7B", font=f_mono_sm, fill=LIME)
-    draw.text((rcx, sy + 58 * S), "LFM2.5 uses 1.5B active MoE vs 1.7B dense", font=f_sans_sm, fill=INK2)
+    badge_txt = "BEAT 6 GLOBAL EDITS"
+    bb = draw.textbbox((0, 0), badge_txt, font=f_mono_xs)
+    bw_r = (bb[2] - bb[0]) + 22 * S
+    rounded_rect(draw, (px, sy + 12 * S, px + bw_r, sy + 44 * S), 9, fill=INK)
+    draw.text((px + 11 * S, sy + 20 * S), badge_txt, font=f_mono_xs, fill=LIME)
+    draw.text((rcx, sy + 58 * S), "Precision 3-layer surgery beat every global trick", font=f_sans_sm, fill=INK2)
     draw.line([(rcx, sy + 88 * S), (rcx + rcw, sy + 88 * S)], fill=RULE, width=1 * S)
 
     comp = [
-        ("LFM3-1.7B (think ON · 1.7B)", 11.7, False, "14 / 120"),
-        ("LFM3-1.7B (no-think · 1.7B)", 20.8, False, "25 / 120"),
-        ("LFM2.5-8B Base (1.5B active)", 61.7, "base", "74 / 120"),
-        ("LFM2.5 + 0.0046% Surgery", 67.5, True, "81 / 120  ·  5.8×"),
+        ("Fast Redirect (0.0085% r6b)", 75.0, True, "96.4% closed · -61% timeouts"),
+        ("Surgical Clean (0.0046% r2a)", 72.6, True, "67.5% held-out · 0 regressions"),
+        ("Base / Router & Norm Scaling", 69.1, "base", ""),
+        ("RYS Layer Dup (24→28 layers)", 66.7, False, ""),
+        ("LASER SVD MoE Denoising", 63.1, False, ""),
     ]
-    cy = sy + 104 * S
+    cy = sy + 98 * S
     for label, val, kind, tag in comp:
         is_hi = (kind is True)
-        draw.text((rcx, cy), label, font=f_sans_sb if is_hi else f_sans_md, fill=INK if is_hi else INK2)
+        draw.text((rcx, cy), label, font=f_sans_md if is_hi else f_sans_sm, fill=INK if is_hi else INK2)
         vs = f"{val:.1f}%"
         vb = draw.textbbox((0, 0), vs, font=f_mono_sm)
-        draw.text((rcx + rcw - (vb[2] - vb[0]), cy + 2 * S), vs, font=f_mono_sm, fill=INK if is_hi else SLATE)
+        draw.text((rcx + rcw - (vb[2] - vb[0]), cy + 1 * S), vs, font=f_mono_sm, fill=INK if is_hi else SLATE)
 
-        by = cy + 26 * S
-        bh = 18 * S
+        by = cy + 23 * S
+        bh = 16 * S
         rounded_rect(draw, (rcx, by, rcx + rcw, by + bh), 6, fill=BAR_BG)
-        bw_v = max(14 * S, int(rcw * (val / 78.0)))
+        bw_v = max(14 * S, int(rcw * (val / 82.0)))
         col = LIME if is_hi else (DARK_BAR if kind == "base" else BASE_BAR)
         rounded_rect(draw, (rcx, by, rcx + bw_v, by + bh), 6, fill=col)
-        if is_hi:
-            tb = draw.textbbox((0, 0), tag, font=f_mono_xs)
-            draw.text((rcx + 12 * S, by + 2 * S), tag, font=f_mono_xs, fill=INK)
-        cy += 58 * S
+        if is_hi and tag:
+            draw.text((rcx + 10 * S, by + 1 * S), tag, font=f_mono_xs, fill=INK)
+        cy += 48 * S
 
     # Bottom strip on right card
     rounded_rect(draw, (rcx, rc_y, rcx + rcw, rc_y + 46 * S), 11, fill=SOFT, outline=RULE, width=1)
-    draw.text((rcx + 14 * S, rc_y + 14 * S), "Beat 6 global tricks (ExPO, WiSE-FT, RYS, LASER)", font=f_mono_xs, fill=INK2)
+    draw.text((rcx + 14 * S, rc_y + 14 * S), "ExPO (65.5% dev) & WiSE-FT (62.5% test) also trailed.", font=f_mono_xs, fill=INK2)
 
     # === FOOTER ===
     fy = 1154 * S

@@ -128,10 +128,9 @@ def main():
     left_x = pad
     left_w = 794 * S
 
-    y0 = 98 * S
-    p0_pre = "AI "
+    y0 = 96 * S
+    p0_pre = "Neon performs "
     p0_hi = "brain surgery"
-    p0_post = " on an open 8.5B model"
     w0_pre = draw.textbbox((0, 0), p0_pre, font=f_serif_h1)[2]
     w0_hi = draw.textbbox((0, 0), p0_hi, font=f_serif_it)[2]
     draw.text((left_x, y0), p0_pre, font=f_serif_h1, fill=INK)
@@ -141,12 +140,11 @@ def main():
         fill=LIME,
     )
     draw.text((left_x + w0_pre, y0), p0_hi, font=f_serif_it, fill=INK)
-    draw.text((left_x + w0_pre + w0_hi + 4 * S, y0), p0_post, font=f_serif_h1, fill=INK)
 
     y1 = y0 + 52 * S
-    draw.text((left_x, y1), "0.0046% weights shifted. Zero training.", font=f_serif_h1, fill=INK)
+    draw.text((left_x, y1), "on an open 8.5B model. Zero training.", font=f_serif_h1, fill=INK)
 
-    sub = "Architect: Gemini Neon  ·  Receiving Model: Liquid AI LFM2.5-8B-A1B (open weights)"
+    sub = "0.0046% of Liquid AI LFM2.5's weights shifted across 3 layers  ·  Zero backprop"
     draw.text((left_x, y1 + 56 * S), sub, font=f_sans_sm, fill=INK2)
 
     # Cartoon card
@@ -242,7 +240,7 @@ def main():
     rounded_rect(draw, (dx, sy + 13 * S, dx + 114 * S, sy + 50 * S), 10, fill=LIME)
     draw.text((dx + 14 * S, sy + 21 * S), "+5.83pp", font=f_mono_md, fill=INK)
 
-    draw.text((cx0, sy + 70 * S), "Zero task regressions · 3.2×–5.8× vs LFM3-1.7B", font=f_sans_sm, fill=INK2)
+    draw.text((cx0, sy + 70 * S), "Zero task regressions · 389,924 / 8.47B weights edited", font=f_sans_sm, fill=INK2)
     draw.line([(cx0, sy + 104 * S), (cx0 + cw0, sy + 104 * S)], fill=RULE, width=1 * S)
 
     tasks = [
